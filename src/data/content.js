@@ -119,7 +119,33 @@ const content = {
     }
   ],
 
+
   projects: [
+
+    {
+      id: "queuepilot",
+      title: "QueuePilot – Distributed Job Processing Platform",
+
+      intro:
+        "A fault-tolerant background job platform that **recovers jobs from crashed workers** automatically and scales throughput **~2.2× from 1 to 3 workers**.",
+
+      description:
+        "Implemented a **transactional outbox** for reliable job publishing and **Redis Streams consumer groups** for distributed workers, with `FOR UPDATE SKIP LOCKED` job claiming to prevent double-processing. Built **lease-based recovery** with heartbeats and `XCLAIM` to reclaim jobs from crashed workers, plus retries with exponential backoff and terminal **DEAD-state handling**. Added **idempotent job submission**, SHA-256 API key authentication, rate limiting, and graceful worker shutdown. Validated with **104 automated tests**, including Testcontainers integration tests, and GitHub Actions CI. Scaling from 1 to 3 workers raised throughput **~2.2× (8.26 → 17.92 jobs/sec)**, and a Docker-based worker-crash demo verifies recovery.",
+
+      github: "https://github.com/Giridhar-B/QueuePilot",
+
+      tags: [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Redis Streams",
+        "Docker",
+        "Testcontainers",
+        "GitHub Actions"
+      ]
+    },
+
+
     {
       id: "gnn-movie-recommendation",
       title: "GNN-Based Movie Recommendation System",
